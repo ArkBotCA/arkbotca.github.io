@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArkBot — AI for robotic unboxing</title>
+<meta name="description" content="ArkBot builds AI that teaches robot arms to open packaging and unpack goods.">
+<link rel="icon" type="image/png" href="mark.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#FFFFFF}a:hover{color:#A3A3A3}
+button{font:inherit;cursor:pointer}
+.tab:hover{color:#FFFFFF}
+.btn:hover{opacity:.85}
+.card{transition:border-color .2s}
+.card:hover{border-color:#5C5C5C}
+@media (prefers-reduced-motion: reduce){.card,.tab{transition:none}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.dots{background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 45%,#000 35%,transparent 95%);mask-image:radial-gradient(ellipse 90% 80% at 50% 45%,#000 35%,transparent 95%)}
+.halo{background:radial-gradient(circle at 72% 42%,rgba(255,255,255,.10),transparent 50%)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-25%;height:65%;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:64px 64px;transform:perspective(500px) rotateX(64deg);transform-origin:top;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 45%,transparent);animation:floor 5s linear infinite}
+@keyframes floor{from{background-position:0 0}to{background-position:0 64px}}
+@media (prefers-reduced-motion: reduce){.floor{animation:none}}
+</style>
+<style>
+.tab{background:none;border:0;border-radius:4px;padding:10px 16px;font-size:15px;font-weight:500;color:#8A8A8A;transition:color .2s,box-shadow .2s}
+.tab.on{color:#FFFFFF;box-shadow:inset 0 -2px 0 #FFFFFF,0 6px 18px -8px rgba(255,255,255,.6);text-shadow:0 0 12px rgba(255,255,255,.55)}
+.panel{display:none}.panel.on{display:block}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; position: relative; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden"><div class="fx dots"></div><div class="fx halo"></div><div class="floor"></div></div>
+
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px)">
+<nav style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px" aria-label="Main">
+<button type="button" data-go="home" aria-label="ArkBot home" style="background: none; border: 0; padding: 0; display: flex; align-items: center">
+<img src="wordmark.png" alt="ArkBot" style="height: 13px; width: auto">
+</button>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px" role="tablist">
+<button type="button" class="tab" role="tab" data-go="home">Home</button>
+<button type="button" class="tab" role="tab" data-go="contact">Contact</button>
+</div>
+</nav>
+</header>
+
+<div class="panel" data-panel="home">
+<section style="position: relative; overflow: hidden">
+<img src="mark.png" alt="" aria-hidden="true" style="position: absolute; right: -8%; top: 50%; transform: translateY(-50%); width: 72%; max-width: 1000px; height: auto; opacity: 0.07; pointer-events: none">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px">
+<p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.22em; color: #A3A3A3">AI FOR ROBOTIC UNBOXING</p>
+<h1 style="margin: 0 0 32px; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(48px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.035em">Robots that open every box.</h1>
+<p style="margin: 0 0 48px; max-width: 560px; font-size: 20px; color: #A3A3A3">Our mission: free people from the most repetitive work in the building. ArkBot builds AI that teaches robot arms to open packaging and unpack goods, starting with small stores and factories.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<button type="button" class="btn" data-go="contact" style="background: #FFFFFF; color: #000000; border: 0; padding: 16px 30px; border-radius: 4px; font-weight: 600; font-size: 16px">Contact us</button>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+<div style="padding: 40px 32px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: #737373">THE PROBLEM</p>
+<p style="margin: 0; color: #D4D4D4">Before a product reaches a shelf, someone has to open it. Staff spend hours a day on it, and today's automation is built for the largest warehouses.</p>
+</div>
+<div style="padding: 40px 32px">
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.02em">$17.95</p>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">Ontario minimum wage per hour, the typical pay for stocking work.</p>
+</div>
+<div style="padding: 40px 32px">
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 600; letter-spacing: -0.02em">~$20K</p>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">Yearly wages for a store spending 3 hours a day opening boxes (illustrative).</p>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: #737373">HOW IT WORKS</p>
+<h2 style="margin: 0 0 56px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">Robots that learn the way people do.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 28px">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #737373">01</p>
+<h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Record</h3>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">Operators demonstrate unboxing on leader-follower arms, using real boxes.</p>
+</div>
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 28px">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #737373">02</p>
+<h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Train</h3>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">We fine-tune leading open robot models on those demonstrations.</p>
+</div>
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 28px">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #737373">03</p>
+<h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Deploy</h3>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">The arm works on site, with a person stepping in whenever it's unsure.</p>
+</div>
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 28px">
+<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #737373">04</p>
+<h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 600">Improve</h3>
+<p style="margin: 0; color: #A3A3A3; font-size: 15px">Every correction and new box type becomes training data.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr))">
+<div style="padding: 48px 32px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: #737373">BUSINESS MODEL</p>
+<p style="margin: 0; color: #D4D4D4">We run on a subscription model. Customers pay based on how many supply lines we handle for them.</p>
+</div>
+<div style="padding: 48px 32px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: #737373">WHY WE WIN</p>
+<ul style="margin: 0; padding-left: 20px; color: #D4D4D4; display: flex; flex-direction: column; gap: 8px">
+<li>A growing library of how real suppliers pack their goods</li>
+<li>Real store floors are our training ground</li>
+<li>Better AI models make us better, not obsolete</li>
+<li>Safety and on-site relationships software can't copy</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -0.02em">We're open to investment.</h2>
+<p style="margin: 0; color: #A3A3A3">We're speaking with early investors who want to help bring AI unboxing to stores and factories. Reach out to our CEO to learn more.</p>
+</div>
+<a href="mailto:likenneth426@gmail.com?subject=Investing%20in%20ArkBot" class="btn" style="background: #FFFFFF; color: #000000; text-decoration: none; padding: 16px 30px; border-radius: 4px; font-weight: 600; font-size: 16px">Contact our CEO</a>
+</div>
+</section>
+</div>
+
+
+<div class="panel" data-panel="contact">
+<section style="position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 32px 56px">
+<p style="margin: 0 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.22em; color: #A3A3A3">CONTACT</p>
+<h1 style="margin: 0 0 20px; max-width: 820px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.03em">Learn more about ArkBot.</h1>
+<p style="margin: 0 0 64px; max-width: 560px; font-size: 20px; color: #A3A3A3">We're speaking with early investors, mentors and pilot partners. Email either founder and we'll get back to you.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 32px; background: #000000">
+<p style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Kenneth Li</p>
+<p style="margin: 0 0 20px; color: #A3A3A3; font-size: 15px">CEO · likenneth426@gmail.com</p>
+<a href="mailto:likenneth426@gmail.com?subject=Learning%20more%20about%20ArkBot" class="btn" style="display: inline-block; background: #FFFFFF; color: #000000; text-decoration: none; padding: 14px 26px; border-radius: 4px; font-weight: 600">Email Kenneth</a>
+</div>
+<div class="card" style="border: 1px solid #262626; border-radius: 8px; padding: 32px; background: #000000">
+<p style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Arjun Krishnatry</p>
+<p style="margin: 0 0 20px; color: #A3A3A3; font-size: 15px">CTO · arjun.krishnatry@gmail.com</p>
+<a href="mailto:arjun.krishnatry@gmail.com?subject=Learning%20more%20about%20ArkBot" class="btn" style="display: inline-block; background: #FFFFFF; color: #000000; text-decoration: none; padding: 14px 26px; border-radius: 4px; font-weight: 600">Email Arjun</a>
+</div>
+</div>
+<img src="lockup.png" alt="" aria-hidden="true" style="display: block; width: 60%; max-width: 360px; height: auto; margin: 56px auto 0; opacity: 0.1">
+</div>
+</section>
+</div>
+
+<footer>
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #737373">
+<span>© 2026 ArkBot · Toronto, Ontario</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em">AI FOR ROBOTIC UNBOXING</span>
+</div>
+</footer>
+</div>
+<script>
+function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===id));
+document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.go===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+window.scrollTo(0,0);history.replaceState(null,'','#'+id);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go);}});
+go(location.hash==='#contact'?'contact':'home');
+</script>
+</body>
+</html>
